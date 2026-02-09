@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    container_name: flask-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    networks:
+      - project-net
+    restart: always
+
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - postgre-data:/var/lib/postgresql/data
+    networks:
+      - project-net
+    restart: always
+
+volumes:
+  postgre-data:
+
+networks:
+  project-net:
+    external: true
+
